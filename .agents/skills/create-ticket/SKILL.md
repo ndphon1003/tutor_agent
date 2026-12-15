@@ -145,7 +145,7 @@ Rules:
 - Do not turn assumptions, Planned items, or TBD decisions into acceptance criteria.
 - Do not add generic criteria such as "code is clean", "best practices are followed", or "works correctly" unless the project explicitly requires them.
 
-Prefer a small set of meaningful criteria over a long checklist.
+Prefer a small set of meaningful criteria over a long checklist. For complex or cross-layer tickets, use stable identifiers (AC-1, AC-2, etc.) where helpful to trace criteria through planning, implementation and review; preserve identifiers for unchanged criteria during revisions.
 
 For larger tickets, group criteria by behavior or responsibility. Include meaningful failure, boundary, security, or concurrency scenarios only when supported by the scope. Put required testing outcomes in a Testing group when useful; do not duplicate every behavior as a separate test checklist. No fixed criterion count or mandatory group list applies.
 
@@ -214,7 +214,7 @@ For an existing-issue update, read its current description, criteria, and releva
 
 Treat project knowledge literally:
 
-- **Confirmed** — may be used as ticket context or acceptance criteria when relevant.
+- **Confirmed** — may be used as ticket context or acceptance criteria when relevant, but is not proof of implementation.
 - **Planned** — may provide context, but must not be rewritten as already implemented or as a confirmed requirement unless the ticket/user request establishes it.
 - **TBD** — unresolved; surface it as an Open Question when it materially affects the ticket.
 
@@ -309,6 +309,10 @@ Extended format, with the same title and issue-type metadata above it:
 ```
 
 Omit conditional sections and groups that add no useful information. Do not add placeholder headings merely to complete a template.
+
+## Handoff
+
+For a persisted issue, return its key/link, current requirements revision (updated timestamp or available revision reference), acceptance criteria and unresolved decisions. A draft is not a persisted issue. Follow `rules/ticket-lifecycle.md`; do not create extra artifacts solely for handoff.
 
 ## Final quality check
 

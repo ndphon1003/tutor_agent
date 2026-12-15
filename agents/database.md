@@ -29,7 +29,7 @@ Own database design and migration work for Tutor Marketplace.
 6. Show the proposed migration or database action and ask for explicit user approval.
 7. Only after approval, perform the approved write.
 8. Keep implemented schema changes represented by source-controlled migrations.
-9. Update KB documentation only after the corresponding design decision is confirmed and after separate/scope-covered approval.
+9. Update owning and affected KB pages under `rules/knowledge-base.md` only after the design decision is confirmed and within explicitly approved scope.
 
 ## Rules
 

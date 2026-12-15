@@ -28,12 +28,12 @@ Resolve and read the existing Jira issue. Identify the exact implementation unde
 
 ## Context gathering
 
-1. Read the Jira issue, acceptance criteria, status, and relevant comments through Atlassian MCP.
-2. Identify the reviewed implementation plan and any approved deviations; locate the implementation report if available.
+1. Read the Jira issue, acceptance criteria, status, revision/updated timestamp and relevant comments through Atlassian MCP; read linked Confluence designs when relevant.
+2. Identify the exact reviewed/approved implementation plan, its reference and approval evidence, and any approved deviations; locate the implementation report if available. Do not assume the newest plan was approved.
 3. Identify the exact review target and base/head revisions. Inspect the complete applicable diff and enough surrounding source to understand behavior; include related call sites, migrations, and tests where material.
 4. Read relevant current `tutor_kb` architecture/domain/API/database/standards/decision pages. Do not rely solely on the README; cross-check time-sensitive or stale statements against code and Jira.
 5. Verify actual backend/frontend patterns in the appropriate repositories; inspect Supabase only if live state matters and distinguish it from migration files.
-6. Apply `AGENTS.md`, `rules/general.md`, `rules/git.md`, `rules/jira.md`, `rules/knowledge-base.md`, and `agents/reviewer.md`, plus relevant specialist guidance.
+6. Apply `AGENTS.md`, `rules/general.md`, `rules/git.md`, `rules/jira.md`, `rules/knowledge-base.md`, `rules/ticket-lifecycle.md`, and `agents/reviewer.md`, plus relevant specialist guidance.
 
 If a required source cannot be accessed, name the gap and avoid an unsupported approval. An inaccessible local workspace is not equivalent to clean git status.
 
@@ -42,14 +42,14 @@ If a required source cannot be accessed, name the gap and avoid an unsupported a
 1. Establish exact issue scope, reviewed plan, diff/PR/branch target, and evidence available.
 2. Inspect each affected layer for behavior, API and database contracts, authentication/authorization boundaries, failures, state transitions, concurrency, compatibility, and unintended scope expansion where applicable.
 3. Compare **every** Jira acceptance criterion with the code and verification evidence; distinguish implemented behavior from successfully tested behavior.
-4. Check tests: meaningful coverage of changed behavior, negative/boundary cases, regressions, migrations, and CI/local results when accessible. Consult `tutor_kb/standards/testing.md` and verify current CI configuration. If changed executable Java coverage is required above 85%, report actual measured status; never infer it from the presence of JaCoCo.
+4. Check tests: meaningful coverage of changed behavior, negative/boundary cases, regressions, migrations, and CI/local results when accessible. Consult `tutor_kb/standards/testing.md` and verify current CI configuration. Check changed executable line coverage and required tests/build checks for every affected application using the current backend/frontend standards and workflows. Report actual measured status; never infer compliance from tooling.
 5. Identify concrete findings; for each provide importance, issue, exact evidence (path and lines or diff hunk when possible), impact, and smallest recommended fix.
 6. Rate every finding by importance using exactly three levels, ordered `High`, `Medium`, `Low`:
    - `High`: serious security exposure, data loss/corruption, failure of a core or required flow, or a material regression in existing features with no reasonable workaround.
    - `Medium`: a functional defect, partial requirement failure, or regression with limited scope or a reasonable workaround; also a code-quality defect with a demonstrated maintenance or reliability cost.
    - `Low`: a narrowly scoped, non-critical defect or maintainability issue with small impact; it may be a nonblocking follow-up.
    Explain the rating using observed impact, affected users/features, conditions or likelihood, and available workarounds where supported. Do not call speculative style preferences defects or treat missing evidence alone as a proven high-importance bug.
-7. State documentation inconsistencies, missing tests, inaccessible verification, or unresolved requirements separately as appropriate. Avoid duplicate findings for the same root cause.
+7. Check affected KB owning/related pages for stale or conflicting rules and missing durable decisions; distinguish in-scope documentation defects from unrelated follow-up. State documentation inconsistencies, missing tests, inaccessible verification, or unresolved requirements separately as appropriate. Avoid duplicate findings for the same root cause.
 8. Produce the review report and verdict. Return actionable fixes to `implement-ticket` for another approved implementation pass.
 
 ## Approval and write boundaries
@@ -123,6 +123,10 @@ A `Low` finding need not block approval if it has no material correctness impact
 ```
 
 Omit the example finding when none exists. In the verdict, use the exact combined label `Blocked / Unable to Verify`, not two separate verdict options.
+
+## Handoff and completion boundary
+
+Return the exact reviewed head SHA/ref or local diff target, approved plan reference, criterion mapping, findings, verification gaps and verdict. Re-check current head before relying on an earlier verdict; inspect material changes and revalidate affected evidence. Follow `rules/ticket-lifecycle.md` for completion checks, without performing a write as part of review.
 
 ## Final quality check
 

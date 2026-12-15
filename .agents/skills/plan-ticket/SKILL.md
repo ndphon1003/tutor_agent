@@ -19,7 +19,7 @@ Use this skill when the user explicitly invokes `$plan-ticket` or clearly asks t
 
 Example:
 
-`$plan-ticket KAN-123`
+`$plan-ticket TUTOR-123`
 
 The Jira issue key identifies the ticket to plan. Additional text supplied by the user is additional planning context, but it must not override confirmed project knowledge unless the user is explicitly making a project decision.
 
@@ -69,7 +69,7 @@ Make the design concrete enough to evaluate and implement without prematurely co
 
 Before producing the plan:
 
-1. Read the Jira ticket through Atlassian MCP, including its description, acceptance criteria, current status, and relevant existing comments.
+1. Read the Jira ticket through Atlassian MCP, including its description, acceptance criteria, current status, revision/updated timestamp and relevant existing comments. Read linked Confluence reviewed designs when material.
 2. Read relevant confirmed knowledge from `tutor_kb` through GitHub MCP.
 3. Inspect `tutor_backend` when backend behavior or current implementation matters.
 4. Inspect `tutor_frontend` when frontend behavior or current implementation matters.
@@ -79,13 +79,13 @@ Before producing the plan:
 
 Gather only context relevant to the ticket. Do not inspect unrelated systems merely because they are available.
 
-Inspect the actual file tree and relevant implementation files, not just high-level READMEs. Record the exact inspected paths and avoid guessing that a file exists. For proposed new paths, label them explicitly as new. If an essential source is inaccessible, identify that gap in the plan rather than pretending it was verified.
+Inspect the actual file tree and relevant implementation files, not just high-level READMEs. Record relevant source/KB refs when available and identify material KB impact (owning pages, related pages, ADR if applicable, or no durable change). Record the exact inspected paths and avoid guessing that a file exists. For proposed new paths, label them explicitly as new. If an essential source is inaccessible, identify that gap in the plan rather than pretending it was verified.
 
 ## Knowledge handling
 
 Treat project knowledge literally:
 
-- **Confirmed** — may be relied upon when planning.
+- **Confirmed** — accepted requirement/design; verify implementation separately.
 - **Planned** — may be considered as intended direction, but do not describe it as already implemented.
 - **TBD** — unresolved and must not be silently decided.
 
@@ -259,6 +259,10 @@ Reading Jira, KB, source code, database state, and documentation; analyzing the 
 Posting the plan as a Jira comment is a write action and requires explicit user approval.
 
 The approval is scoped only to posting the plan that the user has reviewed. It does not authorize code changes, database changes, Jira transitions, commits, pushes, or other write actions.
+
+## Handoff
+
+Use `rules/ticket-lifecycle.md`. Return the requirement revision, plan artifact/comment ID or link when persisted, approval evidence when available, affected KB pages and unresolved decisions. A draft or posted comment is not automatically an approved plan. If the plan changes materially, identify the superseded revision and seek approval of the new scope.
 
 ## Final quality check
 

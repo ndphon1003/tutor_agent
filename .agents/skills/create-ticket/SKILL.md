@@ -53,7 +53,7 @@ If implementation ideas are discovered while researching the ticket, do not sile
 
 - Establish the delivery boundary from the user's request, including relevant environments and affected layers. A confirmed KB capability is not automatically in scope for this ticket.
 - Distinguish explicit user decisions, verified current behavior, proposals requiring review, and material unknowns. User decisions may change project direction; identify the change without presenting it as existing implementation or a KB update.
-- Treat follow-up messages as revisions to the same draft. Preserve unchanged requirements, apply explicit scope changes, and remove superseded questions. Do not infer approval from the user supplying a decision.
+- Treat follow-up messages as controlled revisions to the same draft. Follow the shared revision and human review rules in `rules/ticket-lifecycle.md`: preserve unchanged requirements and AC IDs, apply explicit scope changes, remove superseded questions and verify the actual textual diff. Do not infer approval from the user supplying a decision.
 - For technical or cross-layer tickets, inspect relevant integration boundaries and check material gaps in contracts, state lifecycle, error recovery, concurrency, environment restrictions, and validation. Skip concerns that do not apply.
 - Ask about related material decisions together, with recommendations when defensible. Continue drafting known requirements rather than turning every implementation choice into a blocker.
 - During clarification, summarize the changes instead of reproducing the entire ticket and requesting approval on every turn. Present a consolidated version when it is ready for review or the user requests it.
@@ -78,7 +78,7 @@ Avoid:
 - speculative requirements
 - excessive background information
 
-The ticket should be concise enough to scan quickly but complete enough to understand without the original chat.
+The ticket should be concise enough to scan quickly but complete enough to understand without the original chat. Aim for roughly 200–400 words for ordinary tickets, not a hard limit. Expand only when material requirements, boundaries or acceptance criteria need it. State each requirement once; use short references to exact, accessible confirmed KB sections for established conventions rather than copying them. Keep ticket-specific constraints and observable criteria explicit. Do not include research notes, review history, rejected alternatives or redundant summaries in the Jira description.
 
 ## Jira work type
 
@@ -91,94 +91,17 @@ Do not invent another issue type if the Jira project does not provide it.
 
 ## Ticket structure
 
-Use the compact format below for ordinary requirement tickets. For technical or cross-layer tickets, use the extended format when confirmed constraints and delivery boundaries warrant it. Follow an explicit user-supplied format in either case.
+Use the compact format by default, including for technical tickets. Add detail only where needed for completeness; follow an explicit user format. Title and issue type are Jira metadata, not repeated description content.
 
-Title and issue type are Jira metadata. Show them above the draft for review; do not repeat them inside the saved description unless the user requests that format.
+- **Title:** one short outcome-focused phrase; no implementation steps, type prefix or ticket number unless required.
+- **Issue type:** Story or Task, chosen as above.
+- **Description:** one to three short paragraphs explaining what and why; avoid repeating scope.
+- **Scope & Constraints (when useful):** included capabilities, layers, environment boundaries and confirmed ticket-specific technical constraints. Clearly separate verified current behavior, confirmed decisions and requested proposals. Do not treat an unapproved proposal as a requirement. No solution design unless explicitly requested.
+- **Acceptance Criteria:** checkbox list of independently verifiable outcomes with their relevant conditions. Split independently failing assertions; use concise grouping and stable AC IDs for complex tickets. Cover material negative, boundary, security, concurrency and testing outcomes only when supported. Prefer a small meaningful set without a fixed count; do not duplicate behavior as a separate test checklist. Do not add generic quality criteria, implementation steps, invented requirements, Planned or TBD decisions. Preserve unchanged IDs on revisions.
+- **Out of Scope (when useful):** explicit exclusions that prevent confusion; do not invent them.
+- **Open Questions & Dependencies (when useful):** material requirement questions, actual prerequisites and their status; do not guess or invent blockers. Continue drafting known requirements.
 
-### 1. Title
-
-A short statement of the outcome or work to be completed.
-
-Rules:
-- Prefer one clear phrase or sentence.
-- Do not include implementation instructions.
-- Do not prefix the title with `Story:`, `Task:`, repository names, or ticket numbers unless required by the project.
-
-Example style:
-
-`Set Up Initial Database Structure`
-
-### 2. Issue Type
-
-State the selected Jira issue type:
-
-`Story` or `Task`
-
-This is Jira metadata and does not need to be duplicated inside the Jira description when the issue is created.
-
-### 3. Description
-
-Explain the requested outcome and relevant context in natural language.
-
-The description should answer, when the information is known:
-- What is needed?
-- Why is it needed?
-- What area of the product or project does it affect?
-
-Keep it focused on the requirement. Do not describe the implementation approach.
-
-A good description is normally one to three short paragraphs.
-
-### 4. Acceptance Criteria
-
-Define the observable conditions that must be true for the ticket to be considered complete.
-
-Format each criterion as a checkbox:
-
-`- [ ] ...`
-
-Rules:
-- Each criterion must be independently verifiable.
-- State an observable outcome with its relevant trigger or condition. Split bundled assertions when they can pass or fail independently.
-- Describe outcomes, not implementation steps.
-- Include only criteria supported by the user's request or confirmed project knowledge.
-- Do not turn assumptions, Planned items, or TBD decisions into acceptance criteria.
-- Do not add generic criteria such as "code is clean", "best practices are followed", or "works correctly" unless the project explicitly requires them.
-
-Prefer a small set of meaningful criteria over a long checklist. For complex or cross-layer tickets, use stable identifiers (AC-1, AC-2, etc.) where helpful to trace criteria through planning, implementation and review; preserve identifiers for unchanged criteria during revisions.
-
-For larger tickets, group criteria by behavior or responsibility. Include meaningful failure, boundary, security, or concurrency scenarios only when supported by the scope. Put required testing outcomes in a Testing group when useful; do not duplicate every behavior as a separate test checklist. No fixed criterion count or mandatory group list applies.
-
-### 5. Out of Scope
-
-Include this section only when boundaries are known and stating them helps prevent scope confusion.
-
-Use it to clarify related work that this ticket intentionally does not include.
-
-Do not invent exclusions merely to populate the section.
-
-### 6. Open Questions
-
-Include this section only when unresolved information materially affects the requirement or acceptance criteria.
-
-Use it for genuine TBD decisions that must not be silently assumed.
-
-Rules:
-- Phrase each item as a clear question.
-- Do not answer the question by guessing.
-- Do not block drafting the rest of the ticket when the known requirement can still be described accurately.
-
-If there are no relevant open questions, omit the section.
-
-### Extended format sections
-
-Use these conditional sections to make a technical ticket reviewable without turning it into a solution-design document:
-
-- **Scope:** capabilities, affected layers, and environment boundaries included in delivery. State exclusions under Out of Scope rather than duplicating them here.
-- **Technical Decisions:** user-specified or already confirmed constraints needed to implement the requirement. Distinguish verified existing behavior from new decisions. Clearly label any requested design proposals as requiring review; do not turn them into confirmed acceptance criteria before approval.
-- **Dependencies:** actual prerequisite tickets, existing foundations, external systems, or configuration. Distinguish completed foundations from unresolved blockers. Do not invent dependencies to fill the section.
-
-Keep Description focused on outcome and purpose, Technical Decisions on constraints, and Acceptance Criteria on observable completion. Avoid copying the same paragraph into all three.
+Use subheadings within a section only if they improve scanning. Do not repeat the same requirements in Description, Scope and AC; state the rule once and refer to it in the observable criterion as needed.
 
 ## Sections that should NOT be added by default
 
@@ -227,10 +150,10 @@ Never invent product behavior, business rules, database schema, API contracts, d
 3. Check for an obviously duplicate Jira issue when appropriate.
 4. Determine whether the work is a Story or Task.
 5. Establish scope and separate confirmed requirements, proposals, and material unknowns.
-6. Draft or revise using the appropriate compact or extended structure.
+6. Draft or revise using the compact structure; expand only where material scope requires it.
 7. Review readability and remove unsupported details and duplicated requirements.
 8. Verify every acceptance criterion is supported and observable.
-9. Present the consolidated ticket and any remaining material questions for review.
+9. During clarification, show a concise decision/change summary with recommendations, impact and blockers. At final review (or when requested), present the complete consolidated ticket, not just a patch. Resolve material blockers and any requested independent review before requesting posting approval; distinguish decision acceptance from Jira write approval.
 10. For a requested write, identify the exact action and target, then obtain explicit approval if it has not already been given for that content and action. Draft-only work ends without a Jira write.
 11. Perform only the approved create or update through Atlassian MCP. Approval to update does not authorize creating a missing issue.
 12. Read the saved issue and verify its content against the approved draft, allowing harmless formatting normalization. Report any substantive discrepancy; do not claim it was verified if the read-back fails.
@@ -256,59 +179,29 @@ Only an explicit approval permits the Jira write.
 
 ## Draft output format
 
-Compact format:
-
 ```markdown
 ## <Title>
 
 **Issue Type:** <Story | Task>
 
 ### Description
-<Human-readable description>
+<What and why>
+
+### Scope & Constraints
+<Included capabilities and confirmed constraints, if needed>
 
 ### Acceptance Criteria
 - [ ] <Observable completion condition>
 - [ ] <Observable completion condition>
 
 ### Out of Scope
-- <Known boundary>
+<Known exclusions>
 
-### Open Questions
-- <Unresolved question?>
+### Open Questions & Dependencies
+<Material unresolved decisions and actual prerequisites>
 ```
 
-`Out of Scope` and `Open Questions` are conditional sections and must be omitted when they add no useful information.
-
-Extended format, with the same title and issue-type metadata above it:
-
-```markdown
-### Description
-<Outcome, purpose, and relevant context>
-
-### Scope
-<Included capabilities, layers, and environments>
-
-### Technical Decisions
-<Confirmed constraints; identify requested proposals separately>
-
-### Acceptance Criteria
-#### <Relevant behavior or responsibility>
-- [ ] <Observable completion condition>
-
-#### Testing
-- [ ] <Required verification outcome, when applicable>
-
-### Out of Scope
-<Known delivery exclusions>
-
-### Dependencies
-<Actual prerequisites and their status>
-
-### Open Questions
-<Material unresolved decisions>
-```
-
-Omit conditional sections and groups that add no useful information. Do not add placeholder headings merely to complete a template.
+Omit conditional sections and empty groups. Use concise behavior groups inside Acceptance Criteria only when useful. For a final human review, present the complete proposed Jira content once with its revision and action/target; keep any short decision, change or blocker summary outside the content to be saved. Never use a summary as a substitute for the exact draft being approved.
 
 ## Handoff
 
@@ -330,4 +223,4 @@ Before presenting a draft, verify:
 - The action is clearly identified as drafting, creating, or updating an actual issue.
 - Final approved content uses final wording rather than stale review instructions; no unapproved proposal is relabeled as confirmed.
 - Optional sections are included only when useful.
-- The ticket is concise and readable.
+- The ticket is concise and readable without losing a confirmed constraint or independently verifiable outcome. For revisions, the textual diff supports the reported changes, unchanged criteria and decisions are preserved, and any independent review findings are correctly tracked.

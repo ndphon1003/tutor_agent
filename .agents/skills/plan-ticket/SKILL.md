@@ -11,7 +11,7 @@ Turn an existing Jira ticket into a clear, actionable implementation plan based 
 
 This skill focuses on **how the approved requirement can be implemented**. It does not change the requirement, implement the solution, or silently resolve product decisions that remain TBD.
 
-The final plan must be understandable by a developer who will implement the ticket without needing the conversation that produced the plan.
+The final plan must be understandable by a developer who will implement the ticket without needing the conversation that produced the plan. Write for a human reviewer first: aim for roughly 400–800 words for an ordinary plan, not a hard limit. Expand only for material design details, invariants, contracts, risks and verification. Use a focused appendix in the same plan for necessary complex details. Never omit safeguards or validation to meet a length target.
 
 ## Invocation
 
@@ -59,7 +59,7 @@ Make the design concrete enough to evaluate and implement without prematurely co
 
 **Distinguish evidence and proposals:** label `Existing (verified)`, `Proposed design (requires review)`, and `TBD / blocked`. Propose reasonable technical defaults with rationale without pretending they are confirmed. Never invent or silently approve business rules, security decisions, or product behavior.
 
-**Decisions:** Reserve Open Decisions for material unknowns. For each give feasible options, a recommendation if defensible, and which part of the design it changes. Do not replace a solution with a checklist of things to decide.
+**Decisions:** Reserve open decisions for material unknowns. For each give feasible options, a recommendation if defensible, and which part of the design it changes. Do not replace a solution with a checklist of things to decide. On explicit user acceptance, record the exact decision and update every affected section; remove superseded alternatives from the final design. Keep unspecified implementation details, data-specific mappings, evidence gaps and separate authorizations open. Follow the shared decision and revision rules in `rules/ticket-lifecycle.md`.
 
 **Diagrams:** diagrams must represent the proposed system, entity relationships, runtime processing, or component interactions. Do not diagram the project-management workflow of inspecting, approving, coding, and documenting.
 
@@ -95,111 +95,35 @@ Do not modify the Jira requirement to fit the current code. If the ticket confli
 
 ## Required plan structure
 
-Use the following sections when relevant.
+Use the six-section format below, omitting conditional content where irrelevant. Keep the Jira issue and exact requirement revision as the requirements source; do not rewrite the ticket or duplicate the same design in multiple sections. Reference precise accessible KB sections instead of copying confirmed general conventions; keep ticket-specific contracts and safeguards explicit. Use compact tables, short paragraphs and grouped AC references. Omit internal research notes and review transcripts from the final Jira plan.
 
-### 1. Goal
+### 1. Overview
+Brief outcome and scope, exact Jira revision, relevant verified source/KB references, assumptions and material evidence gaps. Distinguish verified, proposed and TBD; no unsupported claims.
 
-Briefly summarize the implementation outcome required by the Jira ticket.
+### 2. Technical Solution
+Concrete recommended architecture/design before execution phases. Include relevant entities, conceptual types, PK/FK/cardinalities, constraints, lifecycle, indexes, migration boundaries, API contracts, authorization, failure handling, consistency/transactions, screens and component responsibilities as appropriate. Explain material rationale and tradeoffs. No implementation code. Include explicit safeguards, negative and boundary behavior required by the ticket; do not rely on the Validation section alone to supply the design.
 
-Do not rewrite the entire ticket.
+### 3. Implementation Approach
+Combine affected areas, component/artifact impact, actual dependencies and ordered high-level phases. Identify verified existing paths and clearly label proposed new paths; include affected KB pages and ADR impact when relevant. No exhaustive file checklist, coding instructions, unrelated refactoring or invented prerequisites.
 
-### 2. Affected Areas
+### 4. Validation
+Trace each applicable requirement, acceptance criterion and explicitly required safeguard to both the corresponding technical solution and observable validation scenario/expected outcome. Group related criteria and use stable AC IDs or exact references when helpful, preserving full coverage. Include material negative, boundary, security, data/migration, concurrency, integration, manual and environment-specific checks as applicable. Do not invent criteria, executable scripts or evidence. A criterion appearing in a validation table alone does not prove the design covers it. Keep review of the design distinct from verification of implemented behavior.
 
-List only project areas that are expected to change or require coordination.
+### 5. Decisions & Risks
+Show confirmed decisions and only material open choices, their options, recommendation and design impact. Include blockers, evidence limitations and risks needing human attention. Do not ask again about settled decisions or treat unverified facts as confirmed. Distinguish product decisions, design choices and implementation details.
 
-Examples:
-- Backend
-- Frontend
-- Database
-- Knowledge Base
-- Infrastructure
-- Agent workflow
+### 6. Diagrams & Technical Appendix (conditional)
+Include a Mermaid ERD for meaningful relational schema work, and flowchart and/or sequence diagram when runtime/data processing or component interactions benefit from them. Choose the minimum set that communicates distinct information; do not duplicate the same behavior in two diagrams. Show key actors, invariants, branches, failure paths and interaction ordering; use actual or explicitly proposed components, conceptual labels, and mark unresolved behavior TBD. Do not diagram project-management steps or invent interfaces. Check diagrams against the design, contracts and validation, especially field types, visibility, authorization, state transitions, transaction/lock ordering and error handling. Keep Mermaid fenced source in Jira (preformatted code if fences are unsupported); do not assume native rendering or silently discard diagrams. Put necessary detailed tables here only when they improve readability; they remain part of the approved plan.
 
-When useful, mention relevant modules, packages, components, or files discovered from the current source code.
+## Controlled revision and review
 
-### 3. Proposed Technical Solution
+Follow the shared revision, decision, independent-review and human-gate rules in `rules/ticket-lifecycle.md`.
 
-Present the recommended design before the execution steps. Describe the proposed entities and their important fields, relationships, constraints, lifecycle rules, APIs/component boundaries, security, and tradeoffs as appropriate to the ticket. Use concise design tables or prose rather than executable code. Clearly label proposals versus verified existing behavior.
-
-For database tasks, include a Mermaid `erDiagram` when multiple related tables are involved, along with conceptual field/type, constraint, index, and relationship descriptions. Do not include SQL DDL or database scripts.
-
-### 4. Component / Artifact Impact
-
-Identify affected repositories, modules, components, data models, or migration/documentation artifacts and their design responsibilities. Include existing paths only when verified and useful; do not produce an exhaustive file-by-file coding checklist or invent filenames.
-
-### 5. High-level Implementation Approach
-
-Describe a short, ordered set of technical phases and dependencies tied to the proposed solution. Focus on architectural sequencing and deliverables, not coding instructions, scripts, or method-level tasks.
-
-Rules:
-- Steps must be concrete enough for a developer to execute.
-- Keep the plan at implementation level rather than writing the actual code.
-- Respect existing project architecture and conventions.
-- Identify cross-repository or cross-layer sequencing when relevant.
-- Do not add unrelated refactoring or improvements.
-
-### 6. Flowchart
-
-When the ticket has meaningful processing logic, decision branches, or multi-step behavior, include a Mermaid `flowchart` to explain the proposed execution flow.
-
-Rules:
-- Show **runtime/data processing**, branches, invariants, and failure paths; not the project-management process of planning, approval, coding, or documentation.
-- Represent the business/process flow at a useful level of abstraction, not every method call.
-- Label branches and failure paths when they matter to the acceptance criteria.
-- Base nodes and transitions on confirmed requirements and inspected context.
-- Do not invent business rules, APIs, tables, or implementation details.
-- Mark unresolved behavior as `TBD` and describe the corresponding question under **Open Decisions**.
-- Omit this section if the ticket does not benefit from a flowchart.
-
-### 7. Sequence Diagram
-
-When the ticket involves meaningful interactions across actors, components, services, repositories, or the database, include a Mermaid `sequenceDiagram` showing the order of those interactions.
-
-Rules:
-- Illustrate the proposed runtime or migration interaction; do not show a documentation workflow unless that itself is the ticket subject.
-- Use participants grounded in the project architecture or code actually inspected, or clearly labeled proposed components.
-- Show key requests, responses, and important alternative/error paths when supported.
-- Do not imply a new API contract, endpoint, service boundary, or database operation is approved when it is not.
-- Use conceptual labels rather than invented concrete interfaces where necessary.
-- Mark unresolved interactions as `TBD` and include the related decision under **Open Decisions**.
-- Omit this section when there is no meaningful interaction sequence (for example, a simple documentation change).
-
-### Diagram standards
-
-- Use fenced Mermaid code blocks (```mermaid) for diagrams, including ERDs when applicable.
-- Keep diagrams concise, legible, and consistent with **Plan** and **Validation**.
-- Do not include generic placeholder diagrams merely to fill a section.
-- The Jira comment must preserve the Mermaid source in fenced code blocks. Do not assume the Jira instance renders Mermaid natively; users should still be able to copy the source to a Mermaid-compatible viewer.
-- If the Jira comment format cannot preserve Mermaid code fences, preserve the source as clearly labelled preformatted/code text instead; do not silently discard diagrams.
-
-### 8. Validation
-
-Describe how the implementation should be verified against the ticket's acceptance criteria.
-
-Include relevant tests, integration checks, migration checks, or manual validation only when applicable.
-
-Do not invent acceptance criteria that are not present in the ticket or confirmed project knowledge.
-
-For each applicable acceptance criterion, explain the validation scenario and expected behavior, including negative and boundary cases where relevant. Do not provide executable SQL, commands, test scripts, or test-class implementations.
-
-### 9. Dependencies
-
-Include this section only when the ticket depends on other tickets, decisions, systems, migrations, or project work.
-
-Do not invent dependencies merely to populate the section.
-
-### 10. Open Decisions
-
-Include this section only when unresolved decisions materially affect implementation.
-
-Rules:
-- Keep the list short and blocker-focused; do not use it as a substitute for producing a technical design.
-- For each significant open choice give options, a reasoned recommendation, and precise impacts on the proposed design; make no claim that the recommendation was approved.
-- Phrase each item clearly as a decision/question.
-- Do not resolve TBD items by guessing.
-- Separate product decisions from implementation choices when useful.
-
-If there are no relevant open decisions, omit the section.
+- Recover the exact baseline and applicable review feedback; do not regenerate the solution from memory. Apply targeted corrections or explicitly authorized scope changes and keep unrelated design details, contracts, constraints, diagrams and validation unchanged.
+- For revisions, compare the actual before/after text, account for deletions and changes, and recheck resolved findings and affected requirements. Do not assert no regression without evidence. If the baseline is unavailable, disclose the blocker; do not invent its contents.
+- Check cross-section consistency: requirements/decisions, schema/ERD, API contracts, UI behavior, runtime flows, sequence diagrams and validation must agree on invariants, types, state, visibility, security, ordering and errors.
+- Preserve finding IDs, severity and meaning; map each correction to the changed section and criterion. Mark addressed items pending independent review until the reviewer confirms them. Do not claim your own self-check is an independent approval.
+- During clarification/revision, show a short summary of changes, recommendations, risks and remaining decisions instead of repeatedly printing the entire plan. At requested review and final approval, show the complete standalone revised plan with necessary appendix, not only changed sections.
 
 ## Actions this skill must NOT perform during planning
 
@@ -218,39 +142,17 @@ If the user later asks to perform one of these actions, follow the repository's 
 
 ## Jira comment workflow
 
-After the implementation plan is complete:
+1. Present the complete final plan and identify its revision and target Jira issue. A concise review summary can precede it but cannot substitute for it.
+2. Surface material decision blockers and outstanding requested independent review findings. If independent review is requested or required, address blocking findings and obtain the relevant review outcome before requesting posting approval. Do not require independent review for every small ticket.
+3. Ask directly for explicit user approval of the exact plan and posting action: e.g. "Do you approve posting revision N of this solution design as a comment on TUTOR-123?"
+4. Only after explicit approval, post the complete approved solution through Atlassian MCP. Keep relevant diagrams and appendices; omit internal research notes and approval/review conversation. Do not regenerate or shorten approved content when posting.
+5. Read the saved comment and compare with the approved content (allow harmless formatting normalization). Report comment ID/link, revision and any discrepancy or verification limitation.
 
-1. Present the complete plan to the user first.
-2. Do not post it to Jira yet.
-3. Ask the user directly for explicit approval to post the plan as a comment on the target Jira ticket.
-4. Only after explicit approval, post the implementation plan as a Jira comment through Atlassian MCP.
-5. Confirm that the comment was posted and identify the Jira issue.
-
-Use a direct approval question such as:
-
-`Do you approve posting this implementation plan as a comment on KAN-123?`
-
-Invocation of `$plan-ticket`, a request to plan a ticket, or approval of the Jira ticket itself does not count as approval to post the comment.
-
-If the plan changes materially after the user approves it but before it is posted, show the revised plan and obtain approval again.
+Invocation, confirmation of a decision, ticket approval or independent review approval is not permission to post. If content changes materially after approval, present the revised plan and obtain renewed approval. Approval of posting does not authorize implementation.
 
 ## Draft output format
 
-Present the solution design using this structure (omit conditional sections when irrelevant):
-
-1. **Goal** — intended outcome and scope.
-2. **Evidence & Assumptions** — verified current state, proposed design choices, material TBDs.
-3. **Affected Areas** — affected systems or modules.
-4. **Proposed Technical Solution** — concrete architecture, domain entities/important fields, relationships, constraints, APIs and component responsibilities as relevant; rationale and tradeoffs. Include Mermaid ERD for meaningful relational schemas.
-5. **Component / Artifact Impact** — what areas or artifacts would change and why, without a file-by-file coding checklist.
-6. **High-level Implementation Approach** — phases and ordering, not code-level steps.
-7. **Flowchart** — Mermaid diagram of meaningful runtime logic, if applicable.
-8. **Sequence Diagram** — Mermaid diagram of meaningful component interactions, if applicable.
-9. **Validation** — acceptance criteria mapped to observable scenarios and expected outcomes, without scripts.
-10. **Dependencies** — only actual dependencies.
-11. **Open Decisions** — material blockers, options, recommendation, impact.
-
-The Jira comment should contain the complete approved solution, including any relevant diagrams, but not the approval conversation or internal research notes.
+Use the six-section structure above, with title, ticket key, requirement revision and plan revision at the top. Omit empty optional sections. Keep intermediate review/change summaries separate from the complete plan; include evidence, confirmed decisions, remaining uncertainties and any needed diagrams/appendix in the standalone plan. The Jira comment is the exact approved plan, not a new summary.
 
 ## Approval rule
 
@@ -277,8 +179,9 @@ Before presenting the plan, verify:
 - For meaningful DB schema work, an ER diagram and conceptual schema specification are included.
 - Diagrams describe the solution/runtime rather than a project-management approval workflow.
 - No unsupported business rule, schema, API contract, or dependency has been invented.
-- Validation maps back to the ticket's requirements and acceptance criteria.
-- Any Mermaid Flowchart or Sequence Diagram is useful, syntactically coherent, consistent with the implementation steps, and free of invented requirements.
+- Every applicable requirement, AC and required safeguard maps to a concrete solution and a validation scenario; no requirement is covered solely by mentioning it in Validation.
+- Relevant schema, contracts, UI, diagrams and validation are mutually consistent; Mermaid is useful, syntactically coherent and free of invented requirements. Avoid duplicating equivalent diagrams.
 - Open decisions are visible instead of silently resolved.
 - No write action has occurred during planning.
-- The user will see the complete plan before being asked to approve the Jira comment.
+- For revisions, an actual textual diff supports the change summary; no unrelated omissions, scope creep, reopened findings or silently changed decisions. Keep stable IDs and disclose unverified comparisons.
+- The user will see the complete concise plan before being asked to approve the Jira comment; any requested independent review blockers have been addressed. No summary or word target overrides completeness.

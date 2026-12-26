@@ -45,6 +45,10 @@ Before acting, read the relevant files under `rules/`.
 
 Use a skill under `.agents/skills/` when the requested workflow matches its description.
 
+## Engineering quality gate
+
+For planning, implementing or reviewing technical changes, read [engineering rules](rules/engineering.md) and the applicable owning standards in `tutor_kb/standards/` (backend, frontend, database and testing). Apply their MUST/SHOULD/MAY semantics to the authorized change. Do not duplicate project conventions in skills, mass-refactor legacy code, or infer exceptions from ticket approval. Identify material exceptions and verification gaps explicitly. Existing approval and source-of-truth boundaries remain in force.
+
 ## Workflow handoff
 
 Follow [ticket lifecycle rules](rules/ticket-lifecycle.md) for identifying the approved requirements, plan revision, implementation target, test evidence, review verdict and completion checks. A handoff is a set of references in existing Jira/PR/report artifacts, not a new service or database.

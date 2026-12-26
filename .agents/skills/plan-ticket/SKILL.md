@@ -81,6 +81,10 @@ Gather only context relevant to the ticket. Do not inspect unrelated systems mer
 
 Inspect the actual file tree and relevant implementation files, not just high-level READMEs. Record relevant source/KB refs when available and identify material KB impact (owning pages, related pages, ADR if applicable, or no durable change). Record the exact inspected paths and avoid guessing that a file exists. For proposed new paths, label them explicitly as new. If an essential source is inaccessible, identify that gap in the plan rather than pretending it was verified.
 
+## Engineering design gate
+
+Read `rules/engineering.md` and the relevant `tutor_kb/standards/backend-conventions.md`, `frontend-conventions.md`, `database-conventions.md` and `testing.md` during context gathering. Apply the relevant MUST/SHOULD/MAY rules to the proposed solution. Make material component responsibilities, dependency direction, business invariants, security, errors, transaction/concurrency, compatibility and performance explicit as applicable. Justify material abstraction/design-pattern choices against simpler alternatives. Identify relevant rule IDs for proposed deviations, their rationale/impact and necessary approval. Do not treat a plan as permission to waive a MUST rule or introduce tooling, dependencies or unrelated refactors. Include applicable configured quality checks in Validation without implementation code.
+
 ## Knowledge handling
 
 Treat project knowledge literally:
@@ -172,7 +176,7 @@ Before presenting the plan, verify:
 
 - The plan is based on the actual Jira ticket.
 - Relevant project context has been checked.
-- The plan follows confirmed architecture and project conventions.
+- The plan follows confirmed architecture and applicable engineering rules/KB standards; material departures, tradeoffs and required approvals are visible.
 - Planned/TBD knowledge has not been presented as current confirmed state.
 - Proposed entities, relationships, constraints, contracts and component responsibilities are concrete enough for design review, without implementation code.
 - Impacted components and artifacts are identified without an exhaustive file-by-file coding checklist.

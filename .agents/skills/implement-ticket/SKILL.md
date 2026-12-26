@@ -38,6 +38,12 @@ An actual Jira issue is required. Resolve and read it; a draft or missing ticket
 
 Use relevant specialist guidance: `agents/backend.md`, `agents/frontend.md`, `agents/database.md`; route cross-layer work through `agents/orchestrator.md`. Where local execution is unavailable, disclose that limitation and do not imply remote GitHub inspection is a local test run.
 
+## Engineering implementation gate
+
+Read `rules/engineering.md` and relevant owning backend, frontend, database and testing standards in `tutor_kb/standards/` before proposing the implementation batch. Follow their MUST/SHOULD/MAY rules, current repository configuration and confirmed contracts. Identify material deviations by rule ID with rationale, impact, mitigation and approval evidence; stop for required exception approval before making a deviating change. Do not expand the batch into unrelated refactoring or new quality tooling.
+
+During implementation, use meaningful naming, appropriate OOP/SOLID and simple abstractions, respect layer/dependency boundaries, enforce invariants and handle relevant failures/security/concurrency. Before reporting, self-review changed code and affected call sites against applicable engineering rules. Run applicable configured formatter/lint/static-analysis checks in addition to build/tests/coverage where available; report actual results and gaps. Record material deviations under Deviations & Remaining Issues. Do not claim Completed if a mandatory correction or required verification is unresolved.
+
 ## Pre-implementation scope and approval gate
 
 Before changing any file or external state:
@@ -130,6 +136,7 @@ Pass the issue/revision, exact approved plan reference, changed repositories and
 - Changes stayed within the authorized scope and preserved unrelated work.
 - Relevant KB and source were checked; stale/conflicting documentation was surfaced.
 - Every criterion has an honest status and concrete evidence.
+- Engineering self-review and applicable configured quality checks were performed or gaps disclosed; material rule deviations have a rule ID and required approval evidence.
 - Tests and coverage claims are based on actual checks, with gaps disclosed.
 - Migrations and external writes were not run merely because tools were available.
 - No secret or unapproved business rule was introduced.

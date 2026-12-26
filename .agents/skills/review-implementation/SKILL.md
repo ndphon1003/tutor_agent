@@ -37,6 +37,12 @@ Resolve and read the existing Jira issue. Identify the exact implementation unde
 
 If a required source cannot be accessed, name the gap and avoid an unsupported approval. An inaccessible local workspace is not equivalent to clean git status.
 
+## Engineering review gate
+
+Read `rules/engineering.md` and applicable backend, frontend, database and testing conventions in `tutor_kb/standards/`. Independently inspect new/materially changed code and relevant affected call sites against applicable rules, including naming, OOP/SOLID, DRY/KISS/YAGNI, architectural boundaries, errors, reliability, security, performance and maintainability. Evaluate rule exceptions against explicit scoped approval and mitigation. Distinguish pre-existing issues from introduced defects; do not demand unrelated refactoring. Verify applicable configured formatter, lint and static-analysis evidence in addition to existing build/tests/coverage checks. Report unrun checks separately from failed checks.
+
+For engineering findings include the relevant rule ID(s), precise evidence, demonstrated impact and minimal recommended fix. Retain High/Medium/Low impact-based severity and the existing review verdicts. Mandatory corrections or unresolved material exceptions prevent approval; justified SHOULD departures and harmless style preferences are not automatically findings. Do not infer compliance or invent defects from a checklist.
+
 ## Review workflow
 
 1. Establish exact issue scope, reviewed plan, diff/PR/branch target, and evidence available.
@@ -77,7 +83,7 @@ Use a table: `Criterion | Result | Evidence`.
 ### 3. Findings
 Group in importance order (`High`, `Medium`, `Low`) when findings exist. Each finding:
 - **Importance:** exactly one of `Low`, `Medium`, `High`, with a brief justification based on impact and scope.
-- **Issue:** precise defect or mismatch, not a generic warning.
+- **Issue:** precise defect or mismatch, not a generic warning; include applicable engineering rule ID(s) when tied to a documented standard.
 - **Evidence:** file and line/diff hunk, behavior, or failed check.
 - **Impact:** affected requirement, user or system behavior.
 - **Recommended Fix:** minimal actionable correction without writing code.
@@ -135,6 +141,7 @@ Return the exact reviewed head SHA/ref or local diff target, approved plan refer
 - Every acceptance criterion is mapped, including gaps.
 - Security, integrity, failure handling, backward compatibility and scope were assessed when relevant.
 - Test evidence is accurately attributed; no test or threshold is claimed without measurement.
+- Applicable engineering standards and configured quality-check evidence were independently assessed; rule-based findings identify rule IDs and material exceptions/gaps are disclosed.
 - Findings are specific, deduplicated, actionable, and ordered High, Medium, Low; each importance rating has an evidence-based justification.
 - Conflicting KB/Jira/source claims and unknowns are disclosed.
 - Review was read-only; no approval was silently turned into a repository/Jira action.

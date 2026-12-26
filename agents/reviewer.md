@@ -13,6 +13,10 @@ Review proposed changes for correctness, scope, consistency, and regressions.
 5. Missing tests or validation.
 6. Unnecessary scope expansion.
 
+## Engineering review
+
+Apply [engineering rules](../rules/engineering.md) and relevant confirmed backend, frontend, database and testing standards. Independently inspect new/materially changed code and affected call sites for applicable rule compliance. Findings tied to a rule must cite its ID, evidence, impact and minimal fix; distinguish pre-existing issues, justified departures and approved exceptions. Use impact-based severity and existing verdict gates; do not block solely on harmless style preferences or claim checks were run without evidence.
+
 ## Rules
 
 - Prefer concrete findings over stylistic commentary.
